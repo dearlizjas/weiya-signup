@@ -70,7 +70,7 @@ small{display:block;font-size:15px;color:var(--soft);margin-top:14px}
 <main class="in">
 <div class="card">
 <form id="f" novalidate>
-<dl><dt>報名</dt><dd><b>統計到 2027/1/3（日）</b>，當天仍可填寫</dd><dt>出勤</dt><dd>2/2（二）是上班日，2/3（三）請自行排休</dd><dt>費用</dt><dd>眷屬每人自費 2,000 元，12 歲以下小孩免費</dd></dl>
+<dl><dt>報名</dt><dd><b>統計到 2027/1/3（日）</b>，當天仍可填寫</dd><dt>出勤</dt><dd>2/2（二）是上班日，上午不用進公司；2/3（三）請自行排休</dd><dt>交通</dt><dd>遊覽車預計 2/2 下午 1:50 從公司出發</dd><dt>費用</dt><dd>眷屬每人自費 2,000 元，12 歲以下小孩免費</dd></dl>
 <fieldset><label class="lab" for="name"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M5 35 9 24 30 4 38 11 16 31z" fill="var(--pink)"/><path d="M9 24 16 31M26 8 34 15"/></svg>員工姓名</label><input type="text" id="name" autocomplete="name" maxlength="40"></fieldset>
 <fieldset><legend><svg viewBox="0 0 44 40" aria-hidden="true"><circle cx="13" cy="11" r="6" fill="var(--pink)"/><path d="M3 36C3 22 23 22 23 36z"/><circle cx="31" cy="19" r="5" fill="var(--sun)"/><path d="M23 36C24 26 38 26 39 36z"/></svg>同行眷屬</legend><p style="margin:0 0 12px">沒有眷屬可以跳過。生日只用來計算收費年齡和安排活動。</p><div id="fam"></div><button type="button" id="add">新增一位眷屬</button><p id="fee" aria-live="polite"></p></fieldset>
 <fieldset id="bus"><legend><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M4 9H36C40 9 41 20 41 30H4z" fill="var(--sun)"/><path d="M9 14H17V21H9zM22 14H30V21H22zM35 14V21H40"/><circle cx="13" cy="31" r="4" fill="var(--cloth)"/><circle cx="32" cy="31" r="4" fill="var(--cloth)"/></svg>交通方式</legend><div class="two"><label><input type="radio" name="go" id="go-self" value="自行前往">自行前往</label><label><input type="radio" name="go" id="go-bus" value="搭乘公司遊覽車">搭乘公司遊覽車</label></div></fieldset>
