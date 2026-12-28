@@ -81,7 +81,7 @@ small{display:block;font-size:15px;color:var(--soft);margin-top:14px}
 <button type="button" id="no" class="quiet">這次無法參加</button>
 <div id="nobox" hidden><p style="margin:0 0 12px">少了你會很可惜。如果這次真的沒辦法來，按「確認無法參加」告訴我們就好。</p><button type="button" id="stay">我再想想</button> <button type="button" id="nogo">確認無法參加</button></div>
 </form>
-<div id="done" hidden tabindex="-1"><h2 id="dh">報名完成</h2><p style="margin:0">資料已經存好，可以截圖留存。想更改的話按「修改報名」。</p><pre id="out"></pre><button type="button" id="back">修改報名</button> <button type="button" id="new">幫另一位員工填寫</button></div>
+<div id="done" hidden tabindex="-1"><h2 id="dh">報名完成</h2><p style="margin:0">資料已經存好，可以截圖留存。需要更改請告訴主辦人。</p><pre id="out"></pre></div>
 </div>
 </div></main>
 <section class="sec"><h2>我們要住的地方</h2><p class="lead">園區在苗栗頭屋的明德水庫旁，下交流道約 5 分鐘車程。帳篷都已經搭好，不用自己帶露營裝備。</p>
@@ -140,16 +140,15 @@ $('f').onsubmit=e=>{e.preventDefault();clear();
  if(!s.pet)return bad($('pet-no'),'請選是否攜帶寵物。');
  if(s.pet==='是'&&!s.petinfo.trim())return bad($('petinfo'),'請填寵物種類和隻數。');
  send(false)};
+const drop=()=>{try{localStorage.removeItem(K)}catch(e){}};
 // 報名資料送到 Apps Script，再存進試算表。
 const API='https://script.google.com/macros/s/AKfycbwOVzzABhc8jCeX2NeDJlrDJ0lUALH6dhRXT5o6hIu_ZYf8j544F99dSE8MAaDaE0SC/exec';
 const api=async d=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(d),signal:AbortSignal.timeout(40000)});if(!(await r.json()).ok)throw Error('save')};
 const send=no=>{const btns=[document.querySelector('.main'),$('nogo'),$('stay')],btn=btns[0];
  btns.forEach(x=>x.disabled=true);btn.textContent='送出中…';
  const end=()=>{btns.forEach(x=>x.disabled=false);btn.textContent='送出報名'};
- api(no?{id:s.id,name:s.name,absent:true}:{id:s.id,name:s.name,fam:s.fam.map(f=>({n:f.n,r:f.r,b:f.b,g:f.g})),go:s.go,pet:s.pet,petinfo:s.petinfo,note:s.note}).then(()=>{end();s.no=no;s.done=true;save();view();$('done').focus();$('done').scrollIntoView({block:'nearest'})},()=>{end();$('err').textContent='沒有送出成功，資料還在，請再按一次。一直失敗請聯絡主辦人。';$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})})};
-$('back').onclick=()=>{s.done=false;s.no=false;save();view();$('name').focus()};
-$('new').onclick=()=>{s=blank();save();draw();$('name').focus()};
-const start=d=>{let o=d?.s;if(!o)try{o=JSON.parse(localStorage.getItem(K))}catch(e){}if(o)s={...blank(),...o};draw()};
+ api(no?{id:s.id,name:s.name,absent:true}:{id:s.id,name:s.name,fam:s.fam.map(f=>({n:f.n,r:f.r,b:f.b,g:f.g})),go:s.go,pet:s.pet,petinfo:s.petinfo,note:s.note}).then(()=>{end();s.no=no;s.done=true;drop();view();$('done').focus();$('done').scrollIntoView({block:'nearest'})},()=>{end();$('err').textContent='沒有送出成功，資料還在，請再按一次。一直失敗請聯絡主辦人。';$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})})};
+const start=d=>{let o=d?.s;if(!o)try{o=JSON.parse(localStorage.getItem(K))}catch(e){}if(o&&!o.done)s={...blank(),...o};draw()};
 start();
 }
 </script></body></html>
